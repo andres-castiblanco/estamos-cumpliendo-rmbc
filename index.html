@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#004884">
+  <meta name="description" content="Tablero de proyectos de la Región Metropolitana Bogotá - Cundinamarca.">
+  <title>Estamos Cumpliendo | Región Metropolitana Bogotá - Cundinamarca</title>
+  <link rel="icon" href="https://regionmetropolitana.gov.co/themes/custom/metropolitana/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="https://regionmetropolitana.gov.co/themes/custom/metropolitana/logo.svg">
+  <link rel="apple-touch-icon" href="https://regionmetropolitana.gov.co/themes/custom/metropolitana/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <a class="skip-link" href="#proyectos">Ir al contenido principal</a>
+  <div class="gov-bar"><div class="page-wrap"><a href="https://www.gov.co/" target="_blank" rel="noopener">GOV.CO</a></div></div>
+  <header class="site-header">
+    <div class="page-wrap nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Inicio Región Metropolitana Bogotá - Cundinamarca">
+        <img src="https://regionmetropolitana.gov.co/themes/custom/metropolitana/logo.svg" alt="Región Metropolitana Bogotá - Cundinamarca">
+      </a>
+      <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="main-nav"><span class="sr-only">Abrir navegación</span><i class="fa-solid fa-bars"></i></button>
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a><a href="#proyectos">Proyectos</a><a href="https://regionmetropolitana.gov.co/" target="_blank" rel="noopener">Portal RMBC <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="page-wrap hero-grid">
+        <div>
+          <p class="eyebrow">Datos abiertos · seguimiento</p>
+          <h1>La región está cumpliendo</h1>
+          <p class="hero-copy">Consulta el avance de los proyectos estratégicos que conectan y transforman a Bogotá y Cundinamarca.</p>
+          <div class="hero-actions"><a class="button primary" href="#proyectos">Ver proyectos <i class="fa-solid fa-arrow-down"></i></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpis" id="indicadores" aria-label="Indicadores de proyectos"><div class="page-wrap kpi-grid" id="kpi-grid"></div></section>
+
+    <section class="projects-section" id="proyectos">
+      <div class="page-wrap">
+        <div class="section-heading"><div><p class="eyebrow">Tablero de proyectos</p><h2>Seguimiento de la gestión regional</h2></div><p>Filtra la información por hecho metropolitano o territorio beneficiado.</p></div>
+        <div class="filters" aria-label="Filtros de proyectos">
+          <section class="hero-map" aria-labelledby="map-title">
+            <div class="map-heading"><span><i class="fa-solid fa-map-location-dot"></i></span><div><p id="map-title">Territorios de los proyectos</p><small>Selecciona un territorio para filtrar</small></div></div>
+            <svg viewBox="0 0 320 245" role="img" aria-label="Mapa esquemático interactivo de Bogotá, Soacha y el ámbito regional de Cundinamarca">
+              <g class="map-node regional" role="button" tabindex="0" data-map-filter="regional" aria-pressed="false" aria-label="Filtrar proyectos del ámbito regional"><circle cx="158" cy="82" r="31"/><text x="158" y="78">Ámbito</text><text x="158" y="94">regional</text></g>
+              <g class="map-node bogota" role="button" tabindex="0" data-map-filter="bogota" aria-pressed="false" aria-label="Filtrar proyectos de Bogotá"><circle cx="148" cy="149" r="34"/><text x="148" y="153">Bogotá</text></g>
+              <g class="map-node soacha" role="button" tabindex="0" data-map-filter="soacha" aria-pressed="false" aria-label="Filtrar proyectos de Soacha"><circle cx="112" cy="194" r="23"/><text x="112" y="198">Soacha</text></g>
+            </svg>
+            <div class="map-legend"><span><i class="dot bogota-dot"></i>Bogotá D.C.</span><span><i class="dot soacha-dot"></i>Soacha</span><span><i class="dot regional-dot"></i>Ámbito regional</span></div>
+          </section>
+          <label>Hecho metropolitano<select id="theme-filter"><option value="todos">Todos los hechos</option></select></label>
+          <label>Territorio beneficiado<select id="place-filter"><option value="todos">Todos los territorios</option></select></label>
+          <button id="clear-filters" class="clear-button">Limpiar filtros</button>
+        </div>
+        <div class="results-bar"><strong id="results-count" aria-live="polite"></strong></div>
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <section class="notice"><div class="page-wrap notice-content"><i class="fa-solid fa-circle-info"></i><p>Los avances físico y financiero corresponden al reporte disponible en la matriz institucional de proyectos. Datos preliminares sujetos a variación.</p></div></section>
+  </main>
+  <footer class="footer-govco">
+    <div class="page-wrap official-footer">
+      <div class="official-footer-main">
+        <h2>Somos un modelo de asociatividad entre Bogotá, la Gobernación de Cundinamarca y sus municipios.</h2>
+        <img src="https://regionmetropolitana.gov.co/themes/custom/metropolitana/logo.svg" alt="Región Metropolitana Bogotá - Cundinamarca">
+        <p>Dirección: Avenida Calle 26 #57-83, Edificio CEMSA Torre 8 / Piso 15, Bogotá D.C.</p>
+        <p>Horario de atención: Lunes a Viernes de 08:00 a.m. a 05:00 p.m.</p>
+      </div>
+      <div class="official-footer-contact">
+        <p>Con el propósito de optimizar nuestros procesos de atención y brindar una respuesta ágil a sus requerimientos e inquietudes, nuestra línea telefónica está en proceso de modernización tecnológica. Usa los canales digitales permanentes para radicar tus solicitudes.</p>
+        <p>Correo institucional: <a href="mailto:contactenos@regionmetropolitana.gov.co">contactenos@regionmetropolitana.gov.co</a></p>
+        <p>Notificaciones judiciales: <a href="mailto:notificacionesjudiciales@regionmetropolitana.gov.co">notificacionesjudiciales@regionmetropolitana.gov.co</a></p>
+        <div class="official-social"><a href="https://x.com/SomosRegionMBC" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i> @SomosRegionMBC</a><a href="https://www.instagram.com/somosregionmbc/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> @somosregionmbc</a><a href="https://www.facebook.com/SomosRegionMBC" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i> SomosRegionMBC</a><a href="https://www.youtube.com/@somosregionmbc" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> @somosregionmbc</a></div>
+      </div>
+      <nav class="official-footer-links" aria-label="Enlaces de pie de página"><a href="https://regionmetropolitana.gov.co/transparencia/normatividad/normativa-de-la-entidad-o-autoridad/politicas-lineamientos-manuales" target="_blank" rel="noopener">Políticas</a><a href="https://regionmetropolitana.gov.co/mapa-del-sitio" target="_blank" rel="noopener">Mapa del sitio</a><a href="https://sigma.rmbc.gov.co" target="_blank" rel="noopener">Sigma</a><a href="#inicio">↑ Inicio</a></nav>
+    </div>
+  </footer>
+  <script src="municipios_map.js"></script><script src="app.js"></script>
+</body>
+</html>
