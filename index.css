@@ -9,7 +9,8 @@
 
 /* Ilustración del hero, alineada a la derecha del grid. */
 .hero-illustration{display:flex;justify-content:center;align-items:center}
-.hero-illustration img{display:block;width:50%;max-width:160px;height:auto}
+.hero-illustration img{display:block;width:100%;max-width:320px;height:auto}
+@media (max-width: 1024px){.hero-illustration{display:none}}
 @media(max-width:850px){.hero-illustration{order:-1}.hero-illustration img{max-width:80px}}
 
 /* Sección de territorios: nodos sin polígono ni líneas de referencia. */
